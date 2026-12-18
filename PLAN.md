@@ -86,6 +86,7 @@ Each feature runs through plan → plan audit → build → build audit. The acc
 - npm scripts: `typecheck`, `lint`, `test`, `build`, `e2e`.
 - `.gitignore` covers `.env*.local`.
 - Commit the `AGENTS.md` that create-next-app generates (`next dev` rewrites it whenever it detects a coding agent).
+- Replace create-next-app's boilerplate `README.md` with a one-line stub; F11 writes the real README.
 - GitHub Actions workflow: `npm ci`, typecheck, lint, test, build. Once it exists, the build gets the token from the repository secret `SKYLINE_GITHUB_TOKEN`, exposed to the build step as env `GITHUB_TOKEN` (GitHub forbids secret names that start with `GITHUB_`).
 - **Done when:** every script passes locally on a placeholder page.
 
@@ -167,6 +168,7 @@ Each feature runs through plan → plan audit → build → build audit. The acc
 - **Done when:** the route returns a 1200×630 `image/png` and the page has OG and Twitter meta tags.
 
 ### F10: Deploy
+- Before the production deploy, upgrade `next` and `eslint-config-next` to 16.5.2 or later. That release fixes eight advisories, published 2026-12-15, that affect next 16.0.0–16.5.1. One of them is GHSA-v7pf-f7p7-pj9g, an App Router XSS. F0–F9 build locally on 16.4.6. If the patched release is still under 30 days old at F10, Aaron has approved a rule-7 exception for those two packages only.
 - Aaron creates or links the Vercel project, sets `GITHUB_TOKEN` there, and approves the production deploy.
 - Basic security headers: `X-Content-Type-Options`, `Referrer-Policy`, CSP `frame-ancestors 'none'`, `Permissions-Policy`.
 - Confirm daily ISR is active on the deployment.
