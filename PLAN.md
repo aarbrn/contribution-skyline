@@ -85,7 +85,8 @@ Each feature runs through plan → plan audit → build → build audit. The acc
 - Next.js App Router + strict TypeScript + Tailwind + ESLint (`react/no-danger`: error) + Vitest + Testing Library + Playwright.
 - npm scripts: `typecheck`, `lint`, `test`, `build`, `e2e`.
 - `.gitignore` covers `.env*.local`.
-- GitHub Actions workflow: `npm ci`, typecheck, lint, test, build. The build uses the `GITHUB_TOKEN` Actions secret once it exists.
+- Commit the `AGENTS.md` that create-next-app generates (`next dev` rewrites it whenever it detects a coding agent).
+- GitHub Actions workflow: `npm ci`, typecheck, lint, test, build. Once it exists, the build gets the token from the repository secret `SKYLINE_GITHUB_TOKEN`, exposed to the build step as env `GITHUB_TOKEN` (GitHub forbids secret names that start with `GITHUB_`).
 - **Done when:** every script passes locally on a placeholder page.
 
 ### F1: GitHub data layer
