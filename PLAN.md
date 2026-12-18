@@ -5,7 +5,7 @@ Project name: `contribution-skyline` (chosen 2026-12-17). Public repo: `aarbrn/c
 ## Goal
 A one-page site that presents one developer's GitHub activity honestly, with a modern look. At the top is a 3D contribution skyline where **public work is solid and private work is frosted glass**. Below it are 2D sections and a link-preview image. It is built for `aarbrn` first, and the code takes a `login` parameter so other users could be supported later (not built now).
 
-**Audience:** hiring managers first, engineers second. A visitor should get the headline in about 10 seconds; detail and methodology sit further down.
+**Audience:** non-technical visitors first, engineers second. A visitor should get the headline in about 10 seconds; detail and methodology sit further down.
 
 ## Fixed decisions
 | Area | Decision |
